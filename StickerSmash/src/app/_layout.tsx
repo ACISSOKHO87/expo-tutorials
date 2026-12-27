@@ -1,27 +1,19 @@
 import { Stack } from "expo-router";
-
+import { StatusBar } from "expo-status-bar";
 export default function RootLayout() {
     return (
-        <Stack>
-            <Stack.Screen
-                name="index"
-                options={{
-                    headerTitle: "Home screen",
-                    headerLeft: () => <></>,
-                }}
-            />
-            <Stack.Screen
-                name="about"
-                options={{
-                    headerTitle: "About screen",
-                }}
-            />
-            <Stack.Screen
-                name="+not-found"
-                options={{
-                    headerShown: false,
-                }}
-            />
-        </Stack>
+        <>
+            <StatusBar style="light" />
+            <Stack>
+                <Stack.Screen
+                    name="(tabs)"
+                    options={{
+                        headerShown: false,
+                    }}
+                />
+
+                <Stack.Screen name="+not-found" options={{}} />
+            </Stack>
+        </>
     );
 }
