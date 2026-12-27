@@ -1,9 +1,10 @@
-import { FontAwesome } from "@expo/vector-icons";
+import { SymbolView } from "expo-symbols";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+
 type Props = {
     label: string;
-    onPress?: () => void;
     theme?: "primary";
+    onPress?: () => void;
 };
 
 export default function Button({ label, theme, onPress }: Props) {
@@ -14,11 +15,10 @@ export default function Button({ label, theme, onPress }: Props) {
                     style={[styles.button, styles.primaryButton]}
                     onPress={onPress}
                 >
-                    <FontAwesome
-                        name="picture-o"
+                    <SymbolView
+                        name={{ ios: "photo", android: "image", web: "image" }}
                         size={18}
-                        color={"#25292e"}
-                        style={styles.buttonIcon}
+                        tintColor="#25292e"
                     />
                     <Text style={[styles.buttonLabel, { color: "#25292e" }]}>
                         {label}
@@ -27,6 +27,7 @@ export default function Button({ label, theme, onPress }: Props) {
             </View>
         );
     }
+
     return (
         <View style={styles.buttonContainer}>
             <Pressable style={styles.button} onPress={onPress}>
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     button: {
         height: 48,
         paddingHorizontal: 20,
-        borderRadius: 18,
+        borderRadius: 24,
         alignItems: "center",
         justifyContent: "center",
         flexDirection: "row",
@@ -58,8 +59,5 @@ const styles = StyleSheet.create({
     buttonLabel: {
         color: "#fff",
         fontSize: 16,
-    },
-    buttonIcon: {
-        paddingRight: 8,
     },
 });

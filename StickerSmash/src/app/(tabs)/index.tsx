@@ -1,21 +1,26 @@
 import Button from "@/components/Button";
 import ImageViewer from "@/components/ImageViewer";
 import { Platform, StyleSheet, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+
 const PlaceholderImage = require("@/assets/images/background-image.png");
+
 export default function HomeScreen() {
     return (
-        <View style={styles.container}>
-            <View style={styles.imageContainer}>
-                <ImageViewer imgSource={PlaceholderImage} />
-            </View>
-            <View style={styles.footerContainer}>
-                <Button
-                    label="Choose a photo"
-                    onPress={() => alert("You pressed a button.")}
-                    theme="primary"
-                />
-            </View>
-        </View>
+        <SafeAreaProvider>
+            <SafeAreaView style={styles.container}>
+                <View style={styles.imageContainer}>
+                    <ImageViewer imgSource={PlaceholderImage} />
+                </View>
+                <View style={styles.footerContainer}>
+                    <Button
+                        label="Choose a photo"
+                        onPress={() => alert("You pressed a button.")}
+                        theme="primary"
+                    />
+                </View>
+            </SafeAreaView>
+        </SafeAreaProvider>
     );
 }
 
