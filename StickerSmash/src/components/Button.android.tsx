@@ -22,7 +22,7 @@ export default function Button({ label, theme, onPress }: Props) {
                     <ComposeButton
                         onClick={onPress}
                         colors={{
-                            containerColor: "#ffd33d",
+                            containerColor: "#fff",
                             contentColor: "#25292e",
                         }}
                     >

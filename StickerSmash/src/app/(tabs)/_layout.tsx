@@ -21,10 +21,10 @@ export default function TabLayout() {
                 options={{
                     title: "Home",
                     headerTitle: "Home screen",
-                    tabBarIcon: ({ color, focused }) => (
+                    tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                             name={focused ? "home-sharp" : "home-outline"}
-                            size={20}
+                            size={size}
                             color={color as string}
                         />
                     ),
@@ -35,14 +35,14 @@ export default function TabLayout() {
                 options={{
                     title: "About",
                     headerTitle: "About screen",
-                    tabBarIcon: ({ color, focused }) => (
+                    tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                             name={
                                 focused
                                     ? "information-circle-sharp"
                                     : "information-circle-outline"
                             }
-                            size={20}
+                            size={size}
                             color={color as string}
                         />
                     ),
